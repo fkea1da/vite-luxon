@@ -1,0 +1,28 @@
+// Обязательные части Bootstrap
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Оставляем ТОЛЬКО используемые утилиты — это сильно уменьшает CSS
+$used: "width", "margin-top", "padding-y", "font-size", "font-weight", "text-align";
+$all-utils: $utilities;
+$utilities: ();
+@each $key in $used {
+  $utilities: map-merge($utilities, ($key: map-get($all-utils, $key)));
+}
+
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+
+// Только нужные компоненты
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/close";
+
+// Генерация оставленных утилит
+@import "bootstrap/scss/utilities/api";
